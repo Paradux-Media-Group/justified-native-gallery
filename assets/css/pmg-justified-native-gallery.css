@@ -1,0 +1,256 @@
+.pmg-tiled-gallery {
+	clear: both;
+	margin: 0;
+	max-width: 100%;
+	overflow: hidden;
+	width: 100%;
+}
+
+.pmg-tiled-gallery--classic {
+	display: flex;
+	flex-direction: column;
+	row-gap: 0;
+}
+
+.pmg-tiled-gallery img {
+	box-sizing: border-box;
+	margin: var(--pmg-gallery-gap-y-half, 5px) var(--pmg-gallery-gap-x-half, 5px) !important;
+	object-fit: cover;
+}
+
+.pmg-gallery-row {
+	display: block;
+	overflow: hidden;
+	margin-bottom: 0;
+}
+
+
+.pmg-gallery-group {
+	float: left;
+	position: relative;
+}
+
+.rtl .pmg-gallery-group {
+	float: right;
+}
+
+.pmg-tiled-gallery-item {
+	float: left;
+	margin: 0;
+	position: relative;
+	width: inherit;
+}
+
+.rtl .pmg-tiled-gallery-item {
+	float: right;
+}
+
+.pmg-tiled-gallery-item a {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	display: block;
+	margin: 0;
+	padding: 0;
+	text-decoration: none;
+}
+
+.pmg-tiled-gallery-item img,
+.pmg-tiled-gallery-item img:hover {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	max-width: none;
+	padding: 0;
+	vertical-align: middle;
+}
+
+.pmg-tiled-gallery-caption {
+	background: rgba(255, 255, 255, 0.82);
+	bottom: var(--pmg-gallery-gap-y-half, 5px);
+	box-sizing: border-box;
+	color: #333;
+	display: none;
+	font-size: 13px;
+	font-weight: 400;
+	left: var(--pmg-gallery-gap-x-half, 5px);
+	overflow: hidden;
+	padding: 10px;
+	position: absolute;
+	right: var(--pmg-gallery-gap-x-half, 5px);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pmg-tiled-gallery-item:hover .pmg-tiled-gallery-caption,
+.pmg-tiled-gallery-item:focus-within .pmg-tiled-gallery-caption {
+	display: block;
+}
+
+.pmg-tiled-gallery-item-small .pmg-tiled-gallery-caption {
+	font-size: 11px;
+}
+
+.pmg-type-circle .pmg-tiled-gallery-item img {
+	border-radius: 50% !important;
+}
+
+.pmg-type-circle .pmg-tiled-gallery-caption {
+	display: none !important;
+}
+
+.pmg-tiled-gallery--block {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.pmg-tiled-gallery--block .pmg-tiled-gallery-block-item {
+	flex: 1 1 220px;
+	margin: 0 !important;
+}
+
+.pmg-tiled-gallery--block .pmg-tiled-gallery-block-item img {
+	display: block;
+	height: 220px;
+	margin: 0 !important;
+	object-fit: cover;
+	width: 100%;
+}
+
+.pmg-gallery-lightbox-open {
+	overflow: hidden;
+}
+
+.pmg-gallery-lightbox {
+	align-items: center;
+	background: rgba(0, 0, 0, 0.9);
+	bottom: 0;
+	display: none;
+	justify-content: center;
+	left: 0;
+	padding: 48px 64px;
+	position: fixed;
+	right: 0;
+	top: 0;
+	z-index: 999999;
+}
+
+.pmg-gallery-lightbox.is-open {
+	display: flex;
+}
+
+.pmg-gallery-lightbox__figure {
+	margin: 0;
+	max-height: 100%;
+	max-width: 100%;
+	text-align: center;
+}
+
+.pmg-gallery-lightbox__image {
+	display: block;
+	height: auto;
+	max-height: calc(100vh - 150px);
+	max-width: 100%;
+	object-fit: contain;
+	width: auto;
+}
+
+.pmg-gallery-lightbox__caption {
+	box-sizing: border-box;
+	color: #fff;
+	font-size: 14px;
+	line-height: 1.4;
+	margin: 12px auto 0;
+	max-width: 900px;
+	text-align: center;
+}
+
+.pmg-gallery-lightbox__title {
+	display: block;
+	font-weight: 700;
+	margin-bottom: 4px;
+}
+
+.pmg-gallery-lightbox__text {
+	display: block;
+}
+
+.pmg-gallery-lightbox__count {
+	display: block;
+	font-size: 12px;
+	opacity: 0.75;
+	padding-top: 6px;
+}
+
+.pmg-gallery-lightbox__close,
+.pmg-gallery-lightbox__prev,
+.pmg-gallery-lightbox__next {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	color: #fff;
+	cursor: pointer;
+	font-family: Arial, sans-serif;
+	line-height: 1;
+	margin: 0;
+	padding: 0;
+	position: fixed;
+	text-align: center;
+	z-index: 1000000;
+}
+
+.pmg-gallery-lightbox__close {
+	font-size: 42px;
+	right: 24px;
+	top: 18px;
+}
+
+.pmg-gallery-lightbox__prev,
+.pmg-gallery-lightbox__next {
+	font-size: 80px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.pmg-gallery-lightbox__prev {
+	left: 24px;
+}
+
+.pmg-gallery-lightbox__next {
+	right: 24px;
+}
+
+@media (max-width: 700px) {
+	.pmg-gallery-lightbox {
+		padding: 48px 20px;
+	}
+
+	.pmg-gallery-lightbox__prev,
+	.pmg-gallery-lightbox__next {
+		font-size: 52px;
+	}
+
+	.pmg-gallery-lightbox__prev {
+		left: 8px;
+	}
+
+	.pmg-gallery-lightbox__next {
+		right: 8px;
+	}
+}
+
+.pswp__pmg-caption {
+	background: rgba(0, 0, 0, 0.65);
+	bottom: 0;
+	box-sizing: border-box;
+	color: #fff;
+	font-size: 14px;
+	left: 0;
+	line-height: 1.4;
+	padding: 10px 16px;
+	position: absolute;
+	text-align: center;
+	width: 100%;
+}
