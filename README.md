@@ -45,9 +45,3 @@ Go to **Settings → Justified Native Gallery**.
 * Last Row Behavior
 * Enable PhotoSwipe Lightbox
 * Reset to Defaults
-
-## Updates
-
-With the updater installed and the plugin active, new versions appear in **Dashboard → Updates** and on the **Plugins** screen.
-
-For each release, set the plugin version and publish a matching stable GitHub release tag, such as `5.0.3` or `v5.0.3`. Attach an installable ZIP named `justified-native-gallery.zip` with one top-level plugin folder containing `pmg-justified-native-gallery.php`, `includes/`, and `assets/`. Build the ZIP from the release files so it excludes the `.git` directory.
