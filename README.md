@@ -45,3 +45,7 @@ Go to **Settings → Justified Native Gallery**.
 * Last Row Behavior
 * Enable PhotoSwipe Lightbox
 * Reset to Defaults
+
+## Publishing a release
+
+Update the plugin version and push the changes to GitHub. In **Actions → Publish plugin release → Run workflow**, select the branch with the release changes, enter the matching version, and run the workflow. It creates the tag if needed and publishes `justified-native-gallery.zip` as a release asset. Pushing a matching version tag also starts the workflow.
