@@ -179,6 +179,10 @@
 			}
 
 			link.setAttribute('data-pmg-gallery-link', '');
+			var fullUrl = link.getAttribute('data-pmg-full-url');
+			if (fullUrl && !link.getAttribute('data-pswp-src')) {
+				link.setAttribute('data-pswp-src', fullUrl);
+			}
 			link.setAttribute('data-pswp-width', link.getAttribute('data-pswp-width') || getImageDimension(img, 'width', 'naturalWidth'));
 			link.setAttribute('data-pswp-height', link.getAttribute('data-pswp-height') || getImageDimension(img, 'height', 'naturalHeight'));
 
