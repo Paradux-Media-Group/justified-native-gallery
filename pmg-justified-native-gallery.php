@@ -4,7 +4,7 @@
  * Plugin URI: https://paraduxmedia.com
  * Update URI: https://github.com/Paradux-Media-Group/justified-native-gallery
  * Description: Creates responsive justified image galleries from native WordPress Gallery blocks and classic gallery shortcodes.
- * Version: 5.0.3
+ * Version: 5.0.4
  * Author: Paradux Media Group
  * Author URI: https://paraduxmedia.com
  * License: GPL-2.0-or-later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMG_TNG_VERSION', '5.0.3' );
+define( 'PMG_TNG_VERSION', '5.0.4' );
 define( 'PMG_TNG_FILE', __FILE__ );
 define( 'PMG_TNG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PMG_TNG_URL', plugin_dir_url( __FILE__ ) );

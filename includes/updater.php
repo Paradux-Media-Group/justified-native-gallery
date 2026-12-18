@@ -11,7 +11,6 @@ final class PMG_TNG_Updater {
 	public static function init() {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check_for_update' ), 10, 3 );
 		add_filter( 'plugins_api', array( __CLASS__, 'plugin_information' ), 10, 3 );
-		add_filter( 'upgrader_source_selection', array( __CLASS__, 'preserve_plugin_directory' ), 10, 4 );
 	}
 
 	public static function check_for_update( $update, $plugin_data, $plugin_file ) {
@@ -82,31 +81,5 @@ final class PMG_TNG_Updater {
 		}
 
 		return false;
-	}
-
-	public static function preserve_plugin_directory( $source, $remote_source, $upgrader, $hook_extra ) {
-		global $wp_filesystem;
-
-		$plugin_file = plugin_basename( PMG_TNG_FILE );
-		if ( is_wp_error( $source ) || $plugin_file !== ( $hook_extra['plugin'] ?? '' ) ) {
-			return $source;
-		}
-
-		$installed_directory = dirname( $plugin_file );
-		$source_directory    = untrailingslashit( $source );
-		if ( '.' === $installed_directory || ! $wp_filesystem->is_file( trailingslashit( $source_directory ) . basename( $plugin_file ) ) ) {
-			return new WP_Error( 'pmg_tng_invalid_update_package', __( 'The update ZIP does not contain the expected Justified Native Gallery plugin.', 'pmg-justified-native-gallery' ) );
-		}
-
-		if ( $installed_directory === basename( $source_directory ) ) {
-			return $source;
-		}
-
-		$destination = trailingslashit( $remote_source ) . $installed_directory;
-		if ( $source_directory === untrailingslashit( $remote_source ) || $wp_filesystem->exists( $destination ) || ! $wp_filesystem->move( $source_directory, $destination ) ) {
-			return new WP_Error( 'pmg_tng_update_directory_failed', __( 'The update ZIP could not be prepared for the installed plugin folder.', 'pmg-justified-native-gallery' ) );
-		}
-
-		return trailingslashit( $destination );
 	}
 }
